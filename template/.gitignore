@@ -11,3 +11,8 @@ scaffold.local.yaml
 
 # Debug log written by Q-CTRL in the project root
 qctrl-debug.log
+
+# Q-CTRL release binaries, if one is copied into the project root
+/qctrl-macos-*
+/qctrl-linux-*
+/qctrl.exe
