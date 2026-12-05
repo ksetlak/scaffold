@@ -20,7 +20,7 @@ When exploring a documentation subfolder, read its `README.md` as an index befor
 
 - Make small, reviewable changes. Avoid broad refactors unless they directly unblock the current task.
 - When requirements are unclear, stop and ask the operator. Do not make assumptions on product or architecture decisions.
-- Record all significant product and architecture decisions as PRDs or ADRs in `docs/`.
+- Make sure all significant product and architecture decisions are recorded as PRDs or ADRs in `docs/`. If such a decision needs to be made to continue work, stop and escalate to the operator.
 - Update `README.md` and relevant docs when adding commands, services, environment variables, or changing project structure.
 
 ## Backlog delivery
@@ -32,12 +32,12 @@ Use the `pickup` skill (`.agents/skills/pickup/`) to work on backlog items. See 
 Scaffold's configuration lives in these files. Read them when a task depends on them. None of them is project documentation.
 
 - `.copier-answers.yml` holds the ticket ID prefix (`project_key`) and number width (`ticket_id_digits`). Never edit it by hand. Copier manages it.
-- `scaffold.yaml` holds settings the operator may change at any time, such as whether subagents are available. It is committed and holds the project's shared defaults.
+- `scaffold.yaml` holds settings the operator may change at any time, such as whether subagents are available, and optionally where to stage release notes (`release_notes`). It is committed and holds the project's shared defaults.
 - `scaffold.local.yaml` is optional and not committed. It holds one operator's personal overrides. Read it after `scaffold.yaml`, and let its keys win. Never create it or commit it on the operator's behalf.
 
 ## Dependency checks
 
-Before adding any new dependency, verify it is appropriate for this project's constraints and document the decision if it represents an architectural shift.
+Before adding any new dependency, verify it is appropriate for this project's constraints and make sure the decision is documented if it represents an architectural shift.
 
 ## Key project rules
 
