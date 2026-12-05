@@ -25,7 +25,7 @@ To add Scaffold to a repository that already exists, run Copier from inside it i
 | File | Holds | Edit it? | Committed? |
 |------|-------|----------|------------|
 | `.copier-answers.yml` | Project properties chosen once: `project_key` (ticket ID prefix) and `ticket_id_digits` (width of the ticket number) | No. Copier manages it | Yes |
-| `scaffold.yaml` | Settings that can change during the project, currently `subagents`. These are the project's shared defaults | Yes, whenever your situation changes | Yes |
+| `scaffold.yaml` | Settings that can change during the project: `subagents`, and the optional `release_notes`. These are the project's shared defaults | Yes, whenever your situation changes | Yes |
 | `scaffold.local.yaml` | Your personal overrides of `scaffold.yaml`. It doesn't exist until you create it | Yes, it's yours | No. It's in `.gitignore` |
 
 **`project_key`** is the prefix for ticket IDs (for example `RC` gives `RC-001`, `RC-002`). **`ticket_id_digits`** is how many digits the number is zero-padded to. The default is 3 (`RC-001`). Existing tickets keep their names if you change either one later, and IDs are never reused. Both also shape the `id` in `backlog/_template.md`, which is generated from your answers.
@@ -45,6 +45,8 @@ Scaffold is built to be universal and harness-agnostic, but telling it a little 
 - If it's `false` but the tool clearly offers subagents, the orchestrator keeps following the setting and suggests that you change it.
 
 Getting this right lets you make much better use of the tooling you already have. Revisit it whenever you switch tools.
+
+**`release_notes`** is optional and off by default. Set it only if your project publishes releases with hand-written notes. It names a file, for example `docs/release-notes/next.md`, where the technical writer stages release-notes-worthy changes as tickets land: a line under "Highlights" for something users would notice, or under "Known limits" for a limitation you accept instead of fixing. The writer creates the file the first time it has something to add. When you publish a release, paste the content into the notes and reset the file. If the key isn't set, the technical writer doesn't do this at all. How you release is up to your project, and Scaffold doesn't prescribe it.
 
 ### Personal settings with `scaffold.local.yaml`
 

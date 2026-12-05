@@ -20,3 +20,12 @@
 #           new session.
 # If this is set incorrectly, Scaffold should still be able to find its way, but it works best when it's telling the truth. ;)
 subagents: true
+
+# Where to stage release notes between releases. Off by default: leave it
+# commented out unless the project publishes releases with hand-written notes.
+#   a path - when a ticket changes something users of a released build would
+#            notice, the technical writer adds a line to this file, creating it
+#            when it is first needed. You paste its content into the release
+#            notes when you publish, then reset it.
+#   not set - the technical writer has no release-notes duty.
+# release_notes: docs/release-notes/next.md
