@@ -39,6 +39,7 @@ Working list of planned improvements and open questions for the scaffold. Items 
 - [ ] Define `.agents/agents/optimizer.md`.
   - Requires a measurement method first. If the project has no benchmark, the optimizer stops and flags this (the same pattern as the refactorer when tests are missing).
   - Success criteria: a measured baseline, a measured improvement, and unchanged behavior.
+- [ ] A project, after setup is done, still contains SETUP.md - it should rather be something that's used once, then discarded to keep the repo clean.
 
 ## Auditor and security tickets
 
