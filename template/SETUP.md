@@ -95,7 +95,7 @@ You are free to either manually interact with your backlog or add [Q-CTRL](https
 
 ### 7.a. Manually managing backlog items
 
-Copy `backlog/_template.md` to `backlog/items/{PROJECT_KEY}-001.md`, using the key and the number width from `.copier-answers.yml`, for each item. See `backlog/README.md` for the full schema. Set `status: READY` on items you want agents to pick up.
+Copy `backlog/_template.md` to `backlog/items/{PROJECT_KEY}-001.md`, using the key and the number width from `.copier-answers.yml`, for each item. See `backlog/README.md` for the full schema. Set `status: READY` on items you want agents to pick up. A ticket you have accepted (`status: DONE`) may stay in `items/` as long as you like; moving it to `archive/` is optional and can be done at any time.
 
 ### 7.b. Using Q-CTRL
 

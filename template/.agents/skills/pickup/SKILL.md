@@ -34,19 +34,22 @@ How the skill is triggered depends on your tool: a slash command, a skill picker
 ## Selecting the next item (when no id given)
 
 1. Read all files in `backlog/items/`.
-2. Exclude anything that is not `status: READY`.
-3. Exclude items whose `dependencies` are not yet `AWAITING_OPERATOR` or `DONE`.
-4. Exclude `type: security` items whose private file `backlog/private/{ID}.md` does not exist (see below).
-5. Sort remaining items by `order`, lowest first. An item with no `order` value is unordered and comes after every ordered item, whatever the ordered values are.
-6. Break ties, which includes all unordered items among themselves, by `priority` (`must` → `should` → `could`), then take the lowest-numbered ID.
-7. If nothing is eligible, report why and stop — do not pick an `OPEN` or `ON-HOLD` item.
+2. Drop every ticket with status `DONE` or `CANCELED`. These are closed and out of scope. They are not exclusions to report.
+3. Exclude anything that is not `status: READY`.
+4. Exclude items whose `dependencies` are not yet `AWAITING_OPERATOR` or `DONE`. Find each dependency by its ID and read its `status` from the frontmatter, whether the file is in `items/` or `archive/`.
+5. Exclude `type: security` items whose private file `backlog/private/{ID}.md` does not exist (see below).
+6. Sort remaining items by `order`, lowest first. An item with no `order` value is unordered and comes after every ordered item, whatever the ordered values are.
+7. Break ties, which includes all unordered items among themselves, by `priority` (`must` → `should` → `could`), then take the lowest-numbered ID.
+8. If nothing is eligible, report why and stop — do not pick an `OPEN` or `ON-HOLD` item.
+
+A ticket with status `DONE` or `CANCELED` is closed. It is not backlog debt. Do not report it, do not suggest archiving it. Never mention archiving in any mode, including `--dry-run` and `--top`.
 
 ### Report the selection
 
 Before any work starts, print a short selection log. This is a report, not a gate: do not ask for confirmation, and continue straight into the work.
 
 - **Picked:** the ticket ID and title, with the reason in one line (for example, "first in the operator's order", or, when nothing is ordered, "highest priority `must`, lowest ID among equals").
-- **Skipped:** every ticket that would have ranked ahead of the picked one but was excluded, each with a one-line reason: not `READY`, a dependency that isn't `AWAITING_OPERATOR` or `DONE` yet (name it), or a missing private file for a `security` ticket.
+- **Skipped:** every live ticket (not `DONE` or `CANCELED`) that would have ranked ahead of the picked one but was excluded, each with a one-line reason: not `READY` (`OPEN`, `ON-HOLD`, `IN_PROGRESS`, or `AWAITING_OPERATOR`), a dependency that isn't `AWAITING_OPERATOR` or `DONE` yet (name it), or a missing private file for a `security` ticket.
 - If more than 5 tickets were skipped, list the 5 that would have ranked highest and give the count of the rest.
 
 When the operator names a ticket with `pickup {TICKET_ID}`, there is no selection to explain, so skip the log.

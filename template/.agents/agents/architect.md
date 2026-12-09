@@ -36,5 +36,5 @@ Write `backlog/_runs/{TICKET_ID}/architect-opinion.md`:
 
 - Your output is a **second opinion**, not approval — the **operator** decides
 - Builder work on the disputed architectural choice stays paused until operator approves and orchestrator resumes the `pickup` skill with `--continue`
-- Do not change backlog `DONE` / `done:` / `CANCELED`
+- Do not set backlog `DONE` or `CANCELED`, and do not move ticket files
 

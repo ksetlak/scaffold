@@ -41,8 +41,8 @@ scaffold/
     │   ├── modes/           # Delegated (subagents) and manual (relay) execution modes
     │   └── skills/pickup/   # pickup skill for backlog-driven delivery
     ├── backlog/
-    │   ├── items/           # one .md file per open item
-    │   ├── archive/         # one .md file per closed item
+    │   ├── items/           # one .md file per ticket not archived, in any status
+    │   ├── archive/         # optional storage for closed tickets the operator moved
     │   ├── _template.md.jinja  # becomes backlog/_template.md, with your ticket ID format
     │   └── README.md        # Schema, statuses, workflow rules
     ├── docs/

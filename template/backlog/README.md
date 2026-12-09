@@ -4,8 +4,8 @@
 
 ```
 backlog/
-├── items/       # one .md file per open or in-progress item
-├── archive/     # one .md file per closed item (DONE or CANCELED)
+├── items/       # every ticket that is not archived, in any status
+├── archive/     # optional storage for terminal tickets (DONE or CANCELED) the operator chose to move
 ├── private/     # confidential bodies of security tickets (gitignored)
 ├── _runs/       # ephemeral agent run artifacts (gitignored)
 ├── _template.md # copy when creating a new item
@@ -16,22 +16,27 @@ Ticket IDs use `{PROJECT_KEY}-{NNN}` (e.g. `APP-001` when `project_key` in `.cop
 
 ## Statuses
 
-### In `items/`
+| Status | Meaning | Who may set | Legal in |
+|--------|---------|-------------|----------|
+| `OPEN` | Not approved for agents. | Operator | `items/` |
+| `READY` | Approved and eligible for pickup. | Operator | `items/` |
+| `ON-HOLD` | Explicitly paused. | Operator | `items/` |
+| `IN_PROGRESS` | Claimed by an agent; running or resumable. | Agent (on start); operator may reset | `items/` |
+| `AWAITING_OPERATOR` | Agent work complete; pending operator review. | Agent (on complete) | `items/` |
+| `DONE` | Accepted by the operator. May stay in `items/` or be moved to `archive/`. | **Operator only** | `items/` or `archive/` |
+| `CANCELED` | Discarded. Revert partial work if implementation had started. May stay in `items/` or be moved to `archive/`. | **Operator only** | `items/` or `archive/` |
 
-| Status | Meaning | Who may set |
-|--------|---------|-------------|
-| `OPEN` | Not approved for agents. | Operator |
-| `READY` | Approved and eligible for pickup. | Operator |
-| `ON-HOLD` | Explicitly paused. | Operator |
-| `IN_PROGRESS` | Claimed by an agent; running or resumable. | Agent (on start); operator may reset |
-| `AWAITING_OPERATOR` | Agent work complete; pending operator review. | Agent (on complete) |
-| `CANCELED` | Discarded. Revert partial work if implementation had started. | Operator |
+`DONE` and `CANCELED` are terminal: the ticket is closed. Setting the status is the whole act of closing it.
 
-### In `archive/`
+## Where a ticket lives
 
-| Status | Meaning | Who may set |
-|--------|---------|-------------|
-| `DONE` | Accepted by operator. File moved to `archive/`. | **Operator only** |
+Status is the source of truth. Location is optional storage.
+
+- `items/` holds every ticket that is not archived, in any status, including `DONE` and `CANCELED`. A closed ticket may stay there indefinitely.
+- `archive/` holds a subset of terminal tickets (`DONE` or `CANCELED`) and nothing else.
+- **Archiving is optional.** It is always initiated by the operator, never required to close a ticket, and changes no status, dependency, ID, or selection outcome. Agents never archive and never ask the operator to archive, close, or move a ticket.
+- Dependency checks, ID numbering, and ticket lookup ignore location. They read the frontmatter of the ticket wherever it is, in `items/` or `archive/`.
+- A closed ticket is not backlog debt. Agents do not report it, whichever folder it is in.
 
 ## Frontmatter schema
 
@@ -41,7 +46,7 @@ Ticket IDs use `{PROJECT_KEY}-{NNN}` (e.g. `APP-001` when `project_key` in `.cop
 |-------|------|-------------|
 | `id` | string | `{PROJECT_KEY}-{NNN}` — sequential integer, zero-padded to `ticket_id_digits` (default 3) |
 | `title` | string | Short headline (≤ 100 characters), imperative mood |
-| `status` | enum | See status tables above |
+| `status` | enum | See the status table above |
 | `type` | enum | `feature`, `bug`, `refactor`, `perf`, `security`, `chore`, `docs`, `test`, `setup`, `infra`. `security` tickets follow [Security tickets](#security-tickets). |
 | `priority` | enum | `must`, `should`, `could` (MoSCoW) |
 | `milestone` | string | e.g. `M1`, `M2` — per project convention |
@@ -89,7 +94,7 @@ If that file is missing in your copy of the repository, skip this ticket.
 - **Reading the ticket.** Roles that read a `security` ticket take its status, priority, and dependencies from the stub, and its description and acceptance criteria from the private file.
 - **Neutral wording everywhere that is not gitignored.** This covers branch names (use the ticket ID only), commit messages (`Security fix {ID}`), PR titles and descriptions, code comments, test names, docs, and changelogs. It applies to the stub title too. Name no vulnerability class, component, or attack.
 - **No exploit code in tracked files.** A test that demonstrates the flaw, or a known-failure marker for it, stays in the private file until the fix ships. Do not copy the debugger's known-failure test practice here. The fix itself may include a regression test with a neutral name.
-- **Closing.** After the fix has shipped and the operator accepts it, the operator may paste the private body into the stub, give it a real title, set `status: DONE`, move it to `archive/`, and delete the private file. Making it public is the operator's decision, and agents never do it.
+- **Closing.** After the fix has shipped and the operator accepts it, the operator may paste the private body into the stub, give it a real title, and set `status: DONE`, which is the close. After that the operator deletes the private file. Moving the stub to `archive/` is optional. Making it public is the operator's decision, and agents never do it.
 
 ### Backup and sharing
 

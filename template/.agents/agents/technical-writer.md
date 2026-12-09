@@ -67,7 +67,7 @@ Rules:
 ## Hard rules
 
 - Run **after** tester reports pass (or orchestrator confirms test phase complete)
-- Do **not** set `DONE` or move items to `done:` — operator closes tickets
+- Do **not** set `DONE` or `CANCELED`, and do not move ticket files — the operator closes tickets
 - Do **not** change `backlog/items/` unless orchestrator directs status updates
 - On a `type: security` ticket, do not describe the vulnerability in `docs/`, `README.md`, or any changelog or release notes. Record "No doc impact" or a neutral entry, and put details only in `docs-delta.md`, which is gitignored.
 

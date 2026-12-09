@@ -7,7 +7,7 @@ This is the canonical agent instruction file for this repository. All AI tools s
 - `AGENTS.md` — this file; rules and working guidance for AI agents
 - `README.md` — project overview, repository layout, developer setup
 - `backlog/README.md` — backlog schema, statuses, agent workflow
-- `backlog/items/` — one file per open backlog item; `backlog/archive/` for ones closed and archived
+- `backlog/items/` — one file per backlog ticket, in any status; `backlog/archive/` is optional operator-chosen storage for closed tickets. Status in the frontmatter is the source of truth, not location
 - `docs/adrs/` — Architecture Decision Records (index: `docs/adrs/README.md`)
 - `docs/prds/` — Product Requirements Documents (index: `docs/prds/README.md`)
 - `.agents/` — role-specific agent definitions, skills, and execution modes (index: `.agents/README.md`)

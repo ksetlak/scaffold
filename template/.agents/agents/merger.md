@@ -35,7 +35,7 @@ If only one builder worked in the main checkout with no merge conflicts, the orc
 ## Hard rules
 
 - Do **not** replace tester (run tests only if orchestrator asks as a smoke check)
-- Do **not** set backlog `DONE` or move items to `done:`
+- Do **not** set backlog `DONE` or `CANCELED`, and do not move ticket files
 - Run **before** reviewer when multiple worktrees were used (reviewer sees integrated code)
 
 ## Handoff

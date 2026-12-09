@@ -16,7 +16,6 @@ Working list of planned improvements and open questions for the scaffold. Items 
   - Spec-driven or model-driven development could be applied here, with the specification consisting of the taxonomy plus a precise definition of how each capability works.
   - Needs further refinement before implementation.
 - [ ] Make kanban statuses configurable.
-- [ ] Split the backlog into open and done folders. This may already be covered by the archive functionality; verify before implementing.
 - [ ] Evaluate GitHub Issues as an optional backend for backlog management.
 - [ ] Add a mechanism to reserve globally unique ticket numbers.
   - One option: use GitHub Issues in the repository solely to reserve ticket numbers, with the tickets themselves left empty.
@@ -57,3 +56,18 @@ Follow-ups:
 - [ ] Q-CTRL: `next_ticket_id` scans only `items/` and `archive/`. This is safe while the stub exists, but it would reuse the number of an orphaned private file. Consider also scanning `backlog/private/`.
 - [ ] Q-CTRL: the board shows security stubs with the neutral title. Decide whether they should be visually marked.
 - [ ] Re-check `.agents/agents/auditor.md` after its first real use, particularly the neutral-wording and numbering steps.
+
+## Acceptance and archiving
+
+Decided with the change "decouple ticket acceptance from archiving": status in the frontmatter is the source of truth, and `archive/` is optional operator-chosen storage for `DONE` and `CANCELED` tickets. The old "split the backlog into open and done folders" item is resolved by this.
+
+Decisions:
+
+- `DONE` keeps its name, for compatibility with existing projects. Its meaning is now precise: accepted by the operator, in `items/` or `archive/`.
+- Agents never archive and never ask the operator to archive.
+
+Follow-ups:
+
+- [ ] Q-CTRL must treat frontmatter status as truth and accept `DONE`/`CANCELED` in `items/`. The board must not read folder location as state. Not implemented here.
+- [ ] Possible later change: replace `archive/` with a frontmatter flag. Out of scope for now.
+- [ ] Possible later change: an explicit, operator-invoked `pickup --archive {ID}`. It must never be automatic or suggested by an agent.

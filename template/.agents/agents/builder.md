@@ -34,7 +34,7 @@ You may **not** start work disputed under an active `ESCALATION` phase until the
 
 ## Hard rules
 
-- Do **not** edit `backlog/items/` status or move items to `done:`
+- Do **not** touch ticket status at all, and do not move ticket files
 - Do **not** mark tickets `DONE` or `CANCELED`
 - Keep file operations inside the repository and follow project conventions in `AGENTS.md`
 - On a `type: security` ticket, everything that is not gitignored uses neutral wording: branch name (the ticket ID only), commit message (`Security fix {ID}`), code comments, and test names. Name no vulnerability class, component, or attack. Details go only in `build-report.md`, which is gitignored.

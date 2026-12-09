@@ -94,4 +94,3 @@ Before setting `AWAITING_OPERATOR`:
 1. What changed (short summary)
 2. How to verify locally (exact commands)
 3. Branch or worktree state
-4. Reminder: operator moves the item to `archive/` and sets `status: DONE` — agents never do this
