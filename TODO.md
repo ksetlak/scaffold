@@ -15,8 +15,8 @@ Working list of planned improvements and open questions for the scaffold. Items 
   - Proposed approach: maintain a functionality taxonomy (an index of application capabilities, similar to a site map), owned and updated by the technical writer.
   - Spec-driven or model-driven development could be applied here, with the specification consisting of the taxonomy plus a precise definition of how each capability works.
   - Needs further refinement before implementation.
-- [ ] Make kanban statuses configurable.
-- [ ] Evaluate GitHub Issues as an optional backend for backlog management.
+- [ ] Make kanban statuses configurable. (coordinate with Q-CTRL)
+- [ ] Change manual mode to a single-agent one, so that there's delegated with multi-agent capability and a single-agent for better token economy, but it's still unattended and as much of the recon-build-test-review-document philosophy is retained.
 - [ ] Add a mechanism to reserve globally unique ticket numbers.
   - One option: use GitHub Issues in the repository solely to reserve ticket numbers, with the tickets themselves left empty.
   - See also the collision-window item under "Auditor and security tickets".
@@ -32,6 +32,7 @@ Working list of planned improvements and open questions for the scaffold. Items 
 ## General
 
 - [ ] Address the topic described in `operator_communication.md`.
+  - [ ] Add a refinement step for all tickets. With the OPEN --> READY transition being AI-assisted we should be able to catch the majority of issues and ambiguities ahaed of time and thus reduce the need for post-builder communication in the first place.
 - [ ] Add maintenance routines (indexing, processing incoming communications).
 - [ ] Research git worktrees.
 - [ ] Research the `$ARGUMENTS` placeholder in agent definitions.
@@ -40,6 +41,7 @@ Working list of planned improvements and open questions for the scaffold. Items 
   - Requires a measurement method first. If the project has no benchmark, the optimizer stops and flags this (the same pattern as the refactorer when tests are missing).
   - Success criteria: a measured baseline, a measured improvement, and unchanged behavior.
 - [ ] A project, after setup is done, still contains SETUP.md - it should rather be something that's used once, then discarded to keep the repo clean.
+- [ ] If there are tickets about writing documentation, then this documentation should not contain references to those tickets. Current behavior is that documentation is [Heading] (Name of the ticket that was about writing what's under this heading). And then in the description of the task there is a number of references to tickets that were about writing this documentation. This should not be so. Documentation should be dense and devoid of any information that's not really valuable as project documentation.
 
 ## Auditor and security tickets
 
