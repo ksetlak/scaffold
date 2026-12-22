@@ -40,12 +40,14 @@ Status is the source of truth. Location is optional storage.
 
 ## Frontmatter schema
 
+The frontmatter is YAML and must parse. A plain (unquoted) value breaks it when it contains a colon followed by a space, a space followed by `#`, or when it starts with a quote, `[`, `{`, `*`, `&`, `!`, `|`, `>`, `%`, or `@`. The most common slip is a title written as "Topic: description". Either rephrase so the title has no colon (preferred), or wrap the whole value in double quotes, escaping any double quote inside it with a backslash. Re-read the frontmatter after writing it.
+
 ### Required fields
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | string | `{PROJECT_KEY}-{NNN}` — sequential integer, zero-padded to `ticket_id_digits` (default 3) |
-| `title` | string | Short headline (≤ 100 characters), imperative mood |
+| `title` | string | Short headline (≤ 100 characters), imperative mood, no colon followed by a space (see above) |
 | `status` | enum | See the status table above |
 | `type` | enum | `feature`, `bug`, `refactor`, `perf`, `security`, `chore`, `docs`, `test`, `setup`, `infra`. `security` tickets follow [Security tickets](#security-tickets). |
 | `priority` | enum | `must`, `should`, `could` (MoSCoW) |
